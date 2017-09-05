@@ -1,0 +1,3 @@
+> Do I have my `Activity` to extend `ReampAppCompatActivity`?
+
+Reamp provides a couple of handy classes such as `ReampAppCompatActivity`, `ReampFragment` (from the support library) to use as a base class for your Activities and Fragments, but you don't have to extend them if you don't want to. In general, your activity, fragment, or custom view should implement `ReampView` interface and connect itself to a presenter through `MvpDelegate` class, just like `ReampAppCompatActivity`, `ReampFragment` do.
