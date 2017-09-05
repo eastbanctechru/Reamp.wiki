@@ -4,7 +4,7 @@ Reamp provides a couple of handy classes such as `ReampAppCompatActivity`, `Ream
 
 ### Do I have to call `sendStateModel()` when I change `stateModel` content?
 
-Yes, Reamp does not track changes to your `stateModel` object. You should call `stateModel` manually to notify the view that the state has been changed. Also, you can design your `StateModel` class to automatically call `sendStateModel()` when you change a StateModel field. Or invent your own way, it's up to you.
+Yes, Reamp does not track changes to your `stateModel` object. You should call `sendStateModel()` manually to notify the view that the state has been changed. Also, you can design your `StateModel` class to automatically call `sendStateModel()` when you change a StateModel field. Or invent your own way, it's up to you.
 
 ### When is `onStateChanged()` first called?
 
