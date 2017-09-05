@@ -10,3 +10,32 @@ Yes, Reamp does not track changes to your `stateModel` object. You should call `
 
 When you connect your view to a presenter through `MvpDelegate.connect()`. If you use `ReampAppCompatActivity` or `ReampFragment` it is called within `onStart()`
 
+### How do I get strings from the resources inside a presenter?
+
+We try to keep presenters aside from view's responsibilities. If you want to show a message then just create a constant for the message inside a `StateModel` class and let your view decide what string resource it wants to show for this message.
+
+```java
+class MyState extends SerializableStateModel {
+    public enum Message {
+        OK(R.string.ok),
+        CANCEL(R.string.cancel),
+        ERROR(R.string.error);
+
+        public final int resId;
+
+        Message(int resId) {
+            this.resId = resId;
+        }
+    }
+    public Message message;
+}
+
+// MyPresenter
+getStateModel().message = MyState.Message.OK;
+sendStateModel();
+
+// MyActivity
+public void onStateChanged(MyState stateModel) {
+    messageView.setText(stateModel.message.resId);
+}    
+```
